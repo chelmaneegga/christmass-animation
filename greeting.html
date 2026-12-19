@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Message</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg, #071c2c, #123c32, #590e20
+    );
+    background-size: 300% 300%;
+    animation: background 10s infinite alternate;
+    overflow: hidden;
+}
+
+@keyframes background {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Christmas Lights */
+
+.lights {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    border-top: 4px solid #333;
+}
+
+.lights span {
+    width: 18px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ffdd55;
+    animation: glow 1.5s infinite alternate;
+}
+
+.lights span:nth-child(3n+1) {
+    background: #ff4444;
+}
+
+.lights span:nth-child(3n+2) {
+    background: #44ff88;
+    animation-delay: 0.5s;
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.4;
+        box-shadow: 0 0 5px currentColor;
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 20px 5px currentColor;
+    }
+}
+
+/* Main Card */
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px 25px;
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.15);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Christmas Tree */
+
+.decoration {
+    font-size: 75px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+h1 {
+    color: #ffdd88;
+    font-size: 32px;
+    text-shadow: 0 0 15px #ffbb44;
+}
+
+h2 {
+    margin: 12px 0;
+    color: #ff9aaa;
+}
+
+p {
+    margin: 20px 0;
+    font-size: 20px;
+}
+
+/* Input */
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Button */
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #c91e40;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #f33b5c;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff4466;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Response Message */
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffdd88;
+}
+
+/* Falling Snow */
+
+.snowflake {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Shake Animation */
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 5;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Christmas Lights -->
+
+<div class="lights">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Main Content -->
+
+<main class="card">
+
+    <div class="decoration">🎄</div>
+
+    <h1>Merry Christmas!</h1>
+
+    <h2>I Miss You! ❤️</h2>
+
+    <p>Do you miss me too?</p>
+
+    <input type="text" id="answer"
+           placeholder="Type your answer..."
+           autocomplete="off">
+
+    <button id="send" onclick="checkAnswer()">
+        Send Answer ✨
+    </button>
+
+    <div id="message" aria-live="polite"></div>
+
+</main>
+
+<script>
+
+// Variables
+
+const said = "yes";
+let loop = true;
+
+const input = document.getElementById("answer");
+const message = document.getElementById("message");
+const card = document.querySelector(".card");
+
+// Checking the Answer
+
+function checkAnswer() {
+
+    if (!loop) return;
+
+    let say = input.value.trim().toLowerCase();
+
+    if (say === "") {
+
+        message.textContent = "Please enter an answer!";
+
+    } else if (say !== said) {
+
+        message.textContent =
+            "Dapat yes bai!! Bahala ka dapat gyud yes 😂";
+
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+
+        input.value = "";
+        input.focus();
+
+    } else {
+
+        message.textContent =
+            "Yieieeeeeeee HAHAHAHAHAHA ❤️";
+            "MERRY CHRISTMASS!!!"
+
+        loop = false;
+
+        input.disabled = true;
+        document.getElementById("send").disabled = true;
+
+        document.querySelector(".decoration").textContent = "🎉";
+
+        createConfetti();
+    }
+}
+
+// Enter Key
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
+
+});
+
+// Snow Animation
+
+for (let i = 0; i < 60; i++) {
+
+    let snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = Math.random() * 15 + 8 + "px";
+    snow.style.animationDuration = Math.random() * 5 + 4 + "s";
+    snow.style.animationDelay = -Math.random() * 10 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Confetti Animation
+
+function createConfetti() {
+
+    for (let i = 0; i < 80; i++) {
+
+        let confetti = document.createElement("span");
+
+        confetti.className = "confetti";
+
+        confetti.textContent =
+            ["🎉", "❤️", "✨", "🎄"][
+                Math.floor(Math.random() * 4)
+            ];
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.fontSize = "20px";
+        confetti.style.animationDelay = Math.random() * 2 + "s";
+
+        document.body.appendChild(confetti);
+
+        confetti.addEventListener("animationend", function() {
+            confetti.remove();
+        });
+    }
+}
+
+</script>
+
+</body>
+</html>
